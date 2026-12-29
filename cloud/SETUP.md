@@ -105,6 +105,23 @@ In Yogurt on the Mac, open Settings, then Cloud sync, then Connect.
 Enter the Cloud address, the login email and password, and a machine name such as "Work laptop".
 Select Sync now, or pick an Auto-push interval.
 
+A Mac pushes its own meetings and downloads none from your other Macs, so a work laptop needs nothing more.
+To share meetings, edits, and deletions between Macs, open that same page on each of them, turn on Sync between Macs, and type your PIN.
+A Mac can only be turned off on the Mac itself.
+To cut off a lost one, find its id in the Supabase SQL Editor:
+
+```sql
+select id, name, seen_at from yogurt_devices order by created_at;
+```
+
+Turn its sync off with that id, then change your Cloud password, because that Mac still holds a login:
+
+```sql
+update yogurt_devices set sync_since = null where id = '00000000-0000-0000-0000-000000000000';
+```
+
+If you set up a Mac by copying `~/.yogurt` from another one, select Separate this Mac… there instead of connecting again.
+
 ## 6. Set up the phone
 
 **Android:**
